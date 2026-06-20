@@ -1,0 +1,42 @@
+@model IEnumerable<CricketTournamentTracker.Models.Team>
+
+<h2>Teams List</h2>
+
+<p>
+    <a href="/Team/Create">Add New Team</a>
+</p>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>ID</th>
+        <th>Team Name</th>
+        <th>City</th>
+        <th>Captain</th>
+        <th>Coach</th>
+        <th>Founded</th>
+        <th>Actions</th>
+    </tr>
+
+@foreach(var item in Model)
+{
+    <tr>
+        <td>@item.TeamID</td>
+        <td>@item.TeamName</td>
+        <td>@item.City</td>
+        <td>@item.Captain</td>
+        <td>@item.CoachName</td>
+        <td>@item.Founded</td>
+
+        <td>
+            <a href="/Team/Edit/@item.TeamID">Edit</a>
+            |
+            <a href="/Team/Delete/@item.TeamID"
+               onclick="return confirm('Delete Team?')">
+               Delete
+            </a>
+        </td>
+    </tr>
+}
+
+</table>

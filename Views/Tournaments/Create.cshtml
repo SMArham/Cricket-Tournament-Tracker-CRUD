@@ -1,0 +1,36 @@
+@model CricketTournamentTracker.Models.Tournament
+
+<h2>Add Tournament</h2>
+
+<form method="post">
+
+    <label>Tournament Name</label>
+    <br />
+    <input asp-for="TournamentName" />
+    <br /><br />
+
+    <label>Start Date</label>
+    <br />
+    <input asp-for="StartDate" type="date" />
+    <br /><br />
+
+    <label>End Date</label>
+    <br />
+    <input asp-for="EndDate" type="date" />
+    <br /><br />
+
+    <label>Season</label>
+    <br />
+    <input asp-for="Season" />
+    <br /><br />
+
+    <label>Status</label>
+    <br />
+    <input asp-for="Status" />
+    <br /><br />
+
+    <button type="submit">
+        Save Tournament
+    </button>
+
+</form>

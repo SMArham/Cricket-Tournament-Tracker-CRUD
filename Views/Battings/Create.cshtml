@@ -1,0 +1,48 @@
+@model CricketTournamentTracker.Models.Batting
+
+<h2>Add Batting Score</h2>
+
+<form method="post">
+
+    <label>Match</label>
+    <select asp-for="MatchID"
+            asp-items="ViewBag.Matches"></select>
+
+    <br /><br />
+
+    <label>Player</label>
+    <select asp-for="PlayerID"
+            asp-items="ViewBag.Players"></select>
+
+    <br /><br />
+
+    <label>Runs</label>
+    <input asp-for="Runs" />
+
+    <br /><br />
+
+    <label>Balls</label>
+    <input asp-for="Balls" />
+
+    <br /><br />
+
+    <label>Fours</label>
+    <input asp-for="Fours" />
+
+    <br /><br />
+
+    <label>Sixes</label>
+    <input asp-for="Sixes" />
+
+    <br /><br />
+
+    <label>Out?</label>
+    <input asp-for="IsOut" type="checkbox" />
+
+    <br /><br />
+
+    <button type="submit">
+        Save
+    </button>
+
+</form>

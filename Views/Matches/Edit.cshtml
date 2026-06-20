@@ -1,0 +1,77 @@
+@model CricketTournamentTracker.Models.CricketMatch
+
+<h2>Edit Match</h2>
+
+<form method="post">
+
+    <input asp-for="MatchID" hidden />
+
+    <label>Tournament</label>
+    <br />
+    <select asp-for="TournamentID"
+            asp-items="ViewBag.Tournaments">
+    </select>
+
+    <br /><br />
+
+    <label>Team 1</label>
+    <br />
+    <select asp-for="Team1ID"
+            asp-items="ViewBag.Teams">
+    </select>
+
+    <br /><br />
+
+    <label>Team 2</label>
+    <br />
+    <select asp-for="Team2ID"
+            asp-items="ViewBag.Teams">
+    </select>
+
+    <br /><br />
+
+    <label>Venue</label>
+    <br />
+    <select asp-for="VenueID"
+            asp-items="ViewBag.Venues">
+    </select>
+
+    <br /><br />
+
+    <label>Match Date</label>
+    <br />
+    <input asp-for="MatchDate" type="date" />
+
+    <br /><br />
+
+    <label>Winner</label>
+    <br />
+    <select asp-for="WinnerID"
+            asp-items="ViewBag.Teams">
+    </select>
+
+    <br /><br />
+
+    <label>Match Type</label>
+    <br />
+    <input asp-for="MatchType" />
+
+    <br /><br />
+
+    <label>Match Status</label>
+    <br />
+    <input asp-for="MatchStatus" />
+
+    <br /><br />
+
+    <button type="submit">
+        Update Match
+    </button>
+
+</form>
+
+<br />
+
+<a href="/Matches/Index">
+    Back To List
+</a>

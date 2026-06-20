@@ -1,0 +1,48 @@
+@model CricketTournamentTracker.Models.Player
+
+<h2>Add Player</h2>
+
+<form asp-action="Create" method="post">
+
+    <p>
+        Name<br />
+        <input asp-for="Name" />
+    </p>
+
+    <p>
+        Team<br />
+        <select asp-for="TeamID" asp-items="ViewBag.Teams">
+        </select>
+    </p>
+
+    <p>
+        Role<br />
+        <input asp-for="Role" />
+    </p>
+
+    <p>
+        Batting Style<br />
+        <input asp-for="BattingStyle" />
+    </p>
+
+    <p>
+        Bowling Style<br />
+        <input asp-for="BowlingStyle" />
+    </p>
+
+    <p>
+        Nationality<br />
+        <input asp-for="Nationality" />
+    </p>
+
+    <button type="submit">
+        Save Player
+    </button>
+
+</form>
+
+<br />
+
+<a href="/Players">
+    Back
+</a>

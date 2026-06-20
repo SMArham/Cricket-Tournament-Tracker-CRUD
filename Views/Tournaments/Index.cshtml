@@ -1,0 +1,47 @@
+@model IEnumerable<CricketTournamentTracker.Models.Tournament>
+
+<h2>Tournaments List</h2>
+
+<p>
+    <a href="/Tournaments/Create">
+        Add Tournament
+    </a>
+</p>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Season</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+@foreach(var item in Model)
+{
+    <tr>
+
+        <td>@item.TournamentID</td>
+        <td>@item.TournamentName</td>
+        <td>@item.Season</td>
+        <td>@item.Status</td>
+
+        <td>
+
+            <a href="/Tournaments/Edit/@item.TournamentID">
+                Edit
+            </a>
+
+            |
+
+            <a href="/Tournaments/Delete/@item.TournamentID">
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+}
+
+</table>

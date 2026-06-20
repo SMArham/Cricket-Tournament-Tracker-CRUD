@@ -1,0 +1,40 @@
+@model CricketTournamentTracker.Models.Team
+
+<h2>Add Team</h2>
+
+<form asp-action="Create" method="post">
+
+    <p>
+        Team Name<br />
+        <input asp-for="TeamName" />
+    </p>
+
+    <p>
+        City<br />
+        <input asp-for="City" />
+    </p>
+
+    <p>
+        Captain<br />
+        <input asp-for="Captain" />
+    </p>
+
+    <p>
+        Coach Name<br />
+        <input asp-for="CoachName" />
+    </p>
+
+    <p>
+        Founded<br />
+        <input asp-for="Founded" />
+    </p>
+
+    <button type="submit">
+        Save Team
+    </button>
+
+</form>
+
+<br />
+
+<a href="/Team">Back</a>

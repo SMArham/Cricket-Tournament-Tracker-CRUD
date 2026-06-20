@@ -1,0 +1,135 @@
+@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="text-center mb-5">
+
+    <h1 class="display-4">
+        🏏 Cricket Tournament Tracker
+    </h1>
+
+    <h4 class="text-secondary">
+        Welcome @Context.Session.GetString("UserName")
+    </h4>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 text-center">
+
+            <h3>🏏 Teams</h3>
+
+            <p>Manage all cricket teams</p>
+
+            <a href="/Team"
+               class="btn btn-primary">
+                Manage Teams
+            </a>
+
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 text-center">
+
+            <h3>👨 Players</h3>
+
+            <p>Manage players records</p>
+
+            <a href="/Players/Index"
+               class="btn btn-success">
+                Manage Players
+            </a>
+
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 text-center">
+
+            <h3>🏆 Tournaments</h3>
+
+            <p>Manage tournaments</p>
+
+            <a href="/Tournaments/Index"
+               class="btn btn-warning">
+                Manage Tournaments
+            </a>
+
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 text-center">
+
+            <h3>🏟 Venues</h3>
+
+            <p>Manage match venues</p>
+
+            <a href="/Venues/Index"
+               class="btn btn-info">
+                Manage Venues
+            </a>
+
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 text-center">
+
+            <h3>📅 Matches</h3>
+
+            <p>Manage match schedule</p>
+
+            <a href="/Matches/Index"
+               class="btn btn-danger">
+                Manage Matches
+            </a>
+
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 text-center">
+
+            <h3>🏏 Batting</h3>
+
+            <p>Manage batting scorecards</p>
+
+            <a href="/Battings/Index"
+               class="btn btn-dark">
+                Batting Scores
+            </a>
+
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 text-center">
+
+            <h3>🎯 Bowling</h3>
+
+            <p>Manage bowling scorecards</p>
+
+            <a href="/Bowlings/Index"
+               class="btn btn-secondary">
+                Bowling Scores
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+<div class="text-center mt-4">
+
+    <a href="/Account/Logout"
+       class="btn btn-outline-danger btn-lg">
+        Logout
+    </a>
+
+</div>

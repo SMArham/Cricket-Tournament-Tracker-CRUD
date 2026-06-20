@@ -1,0 +1,56 @@
+@model CricketTournamentTracker.Models.CricketMatch
+
+<h2>Add Match</h2>
+
+<form method="post">
+
+    <label>Tournament</label>
+    <select asp-for="TournamentID"
+            asp-items="ViewBag.Tournaments"></select>
+
+    <br /><br />
+
+    <label>Team 1</label>
+    <select asp-for="Team1ID"
+            asp-items="ViewBag.Teams"></select>
+
+    <br /><br />
+
+    <label>Team 2</label>
+    <select asp-for="Team2ID"
+            asp-items="ViewBag.Teams"></select>
+
+    <br /><br />
+
+    <label>Venue</label>
+    <select asp-for="VenueID"
+            asp-items="ViewBag.Venues"></select>
+
+    <br /><br />
+
+    <label>Match Date</label>
+    <input asp-for="MatchDate" type="date" />
+
+    <br /><br />
+
+    <label>Winner</label>
+    <select asp-for="WinnerID"
+            asp-items="ViewBag.Teams"></select>
+
+    <br /><br />
+
+    <label>Match Type</label>
+    <input asp-for="MatchType" />
+
+    <br /><br />
+
+    <label>Status</label>
+    <input asp-for="MatchStatus" />
+
+    <br /><br />
+
+    <button type="submit">
+        Save Match
+    </button>
+
+</form>

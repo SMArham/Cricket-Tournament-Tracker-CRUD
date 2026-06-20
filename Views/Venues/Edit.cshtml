@@ -1,0 +1,28 @@
+@model CricketTournamentTracker.Models.Venue
+
+<h2>Edit Venue</h2>
+
+<form method="post">
+
+    <input asp-for="VenueID" hidden />
+
+    <label>Venue Name</label>
+    <br />
+    <input asp-for="VenueName" />
+    <br /><br />
+
+    <label>City</label>
+    <br />
+    <input asp-for="City" />
+    <br /><br />
+
+    <label>Capacity</label>
+    <br />
+    <input asp-for="Capacity" />
+    <br /><br />
+
+    <button type="submit">
+        Update Venue
+    </button>
+
+</form>

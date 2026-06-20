@@ -1,0 +1,48 @@
+@model IEnumerable<CricketTournamentTracker.Models.Bowling>
+
+<h2>Bowling Scorecards</h2>
+
+<p>
+    <a href="/Bowlings/Create">
+        Add Bowling Score
+    </a>
+</p>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Player</th>
+    <th>Overs</th>
+    <th>Wickets</th>
+    <th>Runs Given</th>
+    <th>Maidens</th>
+    <th>Action</th>
+</tr>
+
+@foreach(var item in Model)
+{
+<tr>
+
+    <td>@item.BowlingID</td>
+
+    <td>@item.Player?.Name</td>
+
+    <td>@item.Overs</td>
+
+    <td>@item.Wickets</td>
+
+    <td>@item.RunsGiven</td>
+
+    <td>@item.Maidens</td>
+
+    <td>
+        <a href="/Bowlings/Delete/@item.BowlingID">
+            Delete
+        </a>
+    </td>
+
+</tr>
+}
+
+</table>

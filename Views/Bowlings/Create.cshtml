@@ -1,0 +1,51 @@
+@model CricketTournamentTracker.Models.Bowling
+
+<h2>Add Bowling Score</h2>
+
+<form method="post">
+
+    <label>Match</label>
+    <br />
+    <select asp-for="MatchID"
+            asp-items="ViewBag.Matches">
+    </select>
+
+    <br /><br />
+
+    <label>Player</label>
+    <br />
+    <select asp-for="PlayerID"
+            asp-items="ViewBag.Players">
+    </select>
+
+    <br /><br />
+
+    <label>Overs</label>
+    <br />
+    <input asp-for="Overs" />
+
+    <br /><br />
+
+    <label>Wickets</label>
+    <br />
+    <input asp-for="Wickets" />
+
+    <br /><br />
+
+    <label>Runs Given</label>
+    <br />
+    <input asp-for="RunsGiven" />
+
+    <br /><br />
+
+    <label>Maidens</label>
+    <br />
+    <input asp-for="Maidens" />
+
+    <br /><br />
+
+    <button type="submit">
+        Save Bowling Score
+    </button>
+
+</form>

@@ -1,0 +1,580 @@
+/* Design System Variables */
+:root {
+    --primary: #4f46e5;         /* Indigo 600 */
+    --primary-hover: #4338ca;   /* Indigo 700 */
+    --primary-light: #eff6ff;   /* Light Blue 50 */
+    --secondary: #0ea5e9;       /* Sky 500 */
+    --success: #10b981;         /* Emerald 500 */
+    --warning: #f59e0b;         /* Amber 500 */
+    --danger: #ef4444;          /* Red 500 */
+    --dark: #0f172a;            /* Slate 900 */
+    --light: #f8fafc;           /* Slate 50 */
+    
+    --bg-app: #f8fafc;          /* Sleek Light Background */
+    --bg-card: #ffffff;
+    --text-main: #1e293b;       /* Slate 800 */
+    --text-muted: #64748b;      /* Slate 500 */
+    --border-color: #e2e8f0;    /* Slate 200 */
+    --input-focus-ring: rgba(79, 70, 229, 0.15);
+    
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Page Load Fade-In Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Levitating Animation for Cards and Forms */
+@keyframes levitate {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+.card:nth-child(odd) {
+    animation: levitate 6s infinite ease-in-out;
+}
+
+.card:nth-child(even) {
+    animation: levitate 6s infinite ease-in-out;
+    animation-delay: 1.5s;
+}
+
+form:not(.modal-form) {
+    animation: levitate 7s infinite ease-in-out;
+}
+
+/* Pause levitation on hover so default interactive hover states transition smoothly */
+.card:hover, form:not(.modal-form):hover {
+    animation-play-state: paused;
+}
+
+/* Lively Background Ambient Floating Blobs */
+body {
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: -10%;
+    left: -10%;
+    width: 60vw;
+    height: 60vh;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+    z-index: -2;
+    filter: blur(80px);
+    animation: floatBlob1 25s infinite alternate ease-in-out;
+    pointer-events: none;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -10%;
+    right: -10%;
+    width: 65vw;
+    height: 65vh;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.07) 0%, rgba(255, 255, 255, 0) 70%);
+    z-index: -2;
+    filter: blur(100px);
+    animation: floatBlob2 30s infinite alternate ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes floatBlob1 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(80px, 60px) scale(1.15); }
+    100% { transform: translate(-30px, 120px) scale(0.9); }
+}
+
+@keyframes floatBlob2 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-90px, -50px) scale(0.85); }
+    100% { transform: translate(60px, -110px) scale(1.1); }
+}
+
+/* Reset and Global Styles */
+html {
+    font-size: 15px;
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    margin-bottom: 80px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Headings Typography */
+h1, h2, h3, h4, h5, h6, .display-4, .navbar-brand {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.02em;
+}
+
+/* Glassmorphism Navigation Bar */
+.navbar {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+    padding: 0.85rem 0;
+    box-shadow: var(--shadow-md);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #ffffff !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s ease;
+}
+
+.navbar-brand:hover {
+    transform: translateY(-1px);
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.78) !important;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-user-greeting {
+    font-size: 0.9rem;
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 0.35rem 0.75rem;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.main-container {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+}
+
+/* High Contrast Header Blocks for Pages */
+h2 {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff !important;
+    padding: 1.1rem 1.6rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    border-left: 6px solid var(--primary);
+    position: relative;
+}
+
+/* Override clean line under heading since we have a dark block banner */
+h2::after {
+    display: none !important;
+}
+
+/* Premium Card Components */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-premium);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 25px -5px rgba(79, 70, 229, 0.15), 0 10px 10px -5px rgba(79, 70, 229, 0.08);
+    border-color: rgba(79, 70, 229, 0.3);
+}
+
+/* Add a dark contrast top border indicator for card states */
+.card.p-4::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--dark);
+    opacity: 0.9;
+}
+
+.card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Premium Button Styling Override */
+.btn {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius-md);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.01em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+}
+
+.btn-success {
+    background-color: var(--success);
+    border-color: var(--success);
+    color: #ffffff !important;
+}
+
+.btn-success:hover {
+    background-color: #059669;
+    border-color: #059669;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+.btn-warning {
+    background-color: var(--warning);
+    border-color: var(--warning);
+    color: #ffffff !important;
+}
+
+.btn-warning:hover {
+    background-color: #d97706;
+    border-color: #d97706;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    border-color: var(--danger);
+    color: #ffffff !important;
+}
+
+.btn-danger:hover {
+    background-color: #dc2626;
+    border-color: #dc2626;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+}
+
+/* Automatic Element Overrides (for pages without direct Bootstrap styling classes) */
+
+/* Modern Global Table Styling (High Contrast Header Blocks) */
+table, .table {
+    width: 100%;
+    margin-bottom: 2rem;
+    margin-top: 1.5rem;
+    background-color: var(--bg-card);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--radius-md) !important;
+    overflow: hidden;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--shadow-premium);
+}
+
+table th, .table th {
+    background-color: var(--dark) !important; /* Dark header block */
+    color: #ffffff !important;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    padding: 1.1rem 1.4rem;
+    border-bottom: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+}
+
+table td, .table td {
+    padding: 1.1rem 1.4rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-color);
+    border-left: none;
+    border-right: none;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    transition: background-color 0.15s ease;
+}
+
+table tr:last-child td, .table tr:last-child td {
+    border-bottom: none;
+}
+
+table tr:hover td, .table tbody tr:hover {
+    background-color: var(--primary-light) !important;
+}
+
+/* Automatic Action Button Enhancements in Tables */
+table td a[href*="/Edit"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ffffff !important;
+    background-color: var(--success);
+    border-radius: 6px;
+    text-decoration: none !important;
+    margin-right: 0.4rem;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+table td a[href*="/Edit"]:hover {
+    background-color: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 6px rgba(16, 185, 129, 0.25);
+}
+
+table td a[href*="/Delete"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ffffff !important;
+    background-color: var(--danger);
+    border-radius: 6px;
+    text-decoration: none !important;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+table td a[href*="/Delete"]:hover {
+    background-color: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 6px rgba(239, 68, 68, 0.25);
+}
+
+/* Target details or custom links in table */
+table td a[href*="/Details"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ffffff !important;
+    background-color: var(--secondary);
+    border-radius: 6px;
+    text-decoration: none !important;
+    margin-right: 0.4rem;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+table td a[href*="/Details"]:hover {
+    background-color: #0284c7;
+    transform: translateY(-2px);
+}
+
+/* Automatic Action Button for "Add New" or "Create" Links in paragraphs */
+p > a[href*="/Create"], p > a[href*="/Add"], p > a[href*="/Index"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    color: #ffffff !important;
+    background-color: var(--primary);
+    padding: 0.65rem 1.35rem;
+    border-radius: var(--radius-md);
+    text-decoration: none !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+}
+
+p > a[href*="/Create"]:hover, p > a[href*="/Add"]:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Global Form & Input Styles (Enhanced Glassmorphic Shapes) */
+form:not(.modal-form) {
+    max-width: 600px;
+    margin: 2.5rem auto;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 3rem;
+    border-radius: 24px;   /* Beautiful rounded shapes */
+    box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(79, 70, 229, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+form:not(.modal-form):hover {
+    transform: translateY(-4px);
+    box-shadow: 0 40px 70px -20px rgba(79, 70, 229, 0.18), 0 0 0 1px rgba(79, 70, 229, 0.12);
+    border-color: rgba(79, 70, 229, 0.25);
+}
+
+form:not(.modal-form) div {
+    margin-bottom: 1.4rem;
+}
+
+form:not(.modal-form) label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    display: block;
+    color: var(--text-main);
+}
+
+/* Input Fields overrides */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-main);
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease-in-out;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--input-focus-ring);
+}
+
+/* Style default actions lists & navigation */
+form:not(.modal-form) button[type="submit"], form:not(.modal-form) input[type="submit"] {
+    background-color: var(--primary);
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+form:not(.modal-form) button[type="submit"]:hover, form:not(.modal-form) input[type="submit"]:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+}
+
+/* Style generic back list links */
+p a, div a:not(.btn):not(.navbar-brand):not(.nav-link):not([href*="/Edit"]):not([href*="/Delete"]):not([href*="/Details"]) {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+p a:hover, div a:not(.btn):not(.navbar-brand):not(.nav-link):not([href*="/Edit"]):not([href*="/Delete"]):not([href*="/Details"]):hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+/* Custom badges */
+.badge-status {
+    padding: 0.35em 0.65em;
+    font-size: 0.75em;
+    font-weight: 700;
+    border-radius: 50rem;
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+    body {
+        margin-bottom: 60px;
+    }
+    
+    .main-container {
+        margin-top: 20px;
+        padding: 0 15px;
+    }
+    
+    form {
+        padding: 1.5rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+        padding: 1rem;
+    }
+}
